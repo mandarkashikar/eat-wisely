@@ -22,7 +22,7 @@ Eating out with allergies and strong food preferences means reading long menus a
 
 - **Safety is code, not the model.** Hard-allergen filtering runs in deterministic code, not the LLM. The code filters out dishes where the menu text or the model identifies a hard allergen. It can't catch ingredients the menu doesn't mention.
 - **Local model by default.** It runs on local Ollama, so menus stay on your machine and there are no API fees.
-- **Suggest, do not just filter.** Beyond removing unsafe dishes, it suggests the closest matches to your taste, including cross-cuisine alternatives.
+- **Suggest, do not just filter.** Beyond removing unsafe dishes, it suggests the closest matches to your taste.
 
 ## Run it locally
 
