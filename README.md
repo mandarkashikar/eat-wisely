@@ -15,12 +15,12 @@ Eating out with allergies and strong food preferences means reading long menus a
 1. You set a profile: hard allergens, items to avoid, and flavors you like.
 2. You give it a menu by uploading a text file, pasting a restaurant or Google Maps link, pasting raw text, or using a sample.
 3. A local Ollama model (`llama3.2`) reads the menu and scores each dish against your profile.
-4. A deterministic safety check in `lib/safety.ts` disqualifies any dish that contains one of your hard allergens, so those are never recommended.
+4. A deterministic safety check in `lib/safety.ts` filters out dishes where the menu text or the model identifies a hard allergen. It can't catch ingredients the menu doesn't mention.
 5. It returns a few options: dishes that work as-is, and dishes that work with a kitchen substitution, each with a short script you can show your server.
 
 ## Key product decisions
 
-- **Safety is code, not the model.** Hard-allergen filtering runs in deterministic code, not the LLM, so a dish with a hard allergen cannot be recommended even if the model gets the rest wrong.
+- **Safety is code, not the model.** Hard-allergen filtering runs in deterministic code, not the LLM. The code filters out dishes where the menu text or the model identifies a hard allergen. It can't catch ingredients the menu doesn't mention.
 - **Local model by default.** It runs on local Ollama, so menus stay on your machine and there are no API fees.
 - **Suggest, do not just filter.** Beyond removing unsafe dishes, it suggests the closest matches to your taste, including cross-cuisine alternatives.
 
@@ -53,7 +53,8 @@ Eating out with allergies and strong food preferences means reading long menus a
 ## Status and limits
 
 - This is a prototype built for a certification, not a production app.
-- The test suite verifies zero false negatives for hard allergens on its menu fixtures: a dish containing a hard allergen is never recommended. Matching of softer "avoid" items is best effort and not guaranteed.
+- The code filters out dishes where the menu text or the model identifies a hard allergen. It can't catch ingredients the menu doesn't mention.
+- The safety test (hard allergens on the menu fixtures) passes. One eval test, avoid-item recall, is a known gap: the softer "avoid" matching does not yet hit the target and is marked as skipped with a note in the test file.
 - Menu reading depends on a local model and on the menu text being accurate. It can miss or misread an ingredient.
 - **Not a substitute for asking the restaurant about allergens.** Always confirm with the kitchen before you order.
 - Stack: Next.js, React, TypeScript, Tailwind CSS, local Ollama (`llama3.2`), Vitest for tests.
